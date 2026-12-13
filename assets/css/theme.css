@@ -1,0 +1,350 @@
+/* Novelette: styles that theme.json cannot express. */
+
+/* ---------- Paper ---------- */
+body {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.15  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	-webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--white); }
+
+/* ---------- Kickers and labels ---------- */
+.is-style-chip {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	width: fit-content;
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	color: var(--wp--preset--color--accent);
+}
+.is-style-chip::before {
+	content: "";
+	flex: none;
+	width: 2rem;
+	height: 1px;
+	background: currentColor;
+}
+.has-text-align-center.is-style-chip,
+.is-layout-flex.is-content-justification-center > .is-style-chip { margin-inline: auto; }
+.is-style-chip.has-background { padding: 0.35rem 0.7rem; }
+.is-style-chip.has-background::before { display: none; }
+.is-style-chip:empty { display: none; }
+
+.is-style-label {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+.is-style-label:empty { display: none; }
+
+/* "No. 6 · 9 min" */
+.novelette-meta { gap: 0 !important; }
+.novelette-meta > * + *::before {
+	content: "/";
+	margin: 0 0.7em;
+	color: var(--wp--preset--color--accent);
+	font-weight: 400;
+}
+.novelette-meta > *:empty { display: none; }
+
+/* Big italic story number */
+.novelette-number {
+	font-family: var(--wp--preset--font-family--serif);
+	font-style: italic;
+	font-weight: 300;
+	line-height: 0.9;
+	letter-spacing: -0.04em;
+	color: var(--wp--preset--color--accent);
+	font-variant-numeric: oldstyle-nums;
+}
+
+/* ---------- Panels ---------- */
+.is-style-card { border: 1px solid var(--wp--preset--color--contrast); }
+
+/* ---------- Story list: a table of contents ---------- */
+.is-style-story-card {
+	position: relative;
+	display: grid !important;
+	grid-template-columns: 5.5rem minmax(0, 1fr) 9.5rem;
+	gap: clamp(1rem, 3vw, 2.25rem);
+	align-items: start;
+	padding: 1.75rem 0;
+	border-top: 1px solid var(--wp--preset--color--contrast);
+}
+.wp-block-post:last-child .is-style-story-card { border-bottom: 1px solid var(--wp--preset--color--contrast); }
+.wp-block-post-template:has(.is-style-story-card) { gap: 0 !important; }
+.wp-block-post-template:has(.is-style-story-card) > li { margin: 0 !important; }
+.is-style-story-card > .novelette-number { margin: 0; font-size: clamp(2.6rem, 5vw, 3.6rem); }
+.is-style-story-card > .wp-block-group { min-width: 0; }
+.is-style-story-card .wp-block-post-title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.is-style-story-card .wp-block-post-title a { text-decoration: none; transition: color .2s ease; }
+.is-style-story-card:hover .wp-block-post-title a { color: var(--wp--preset--color--accent); }
+.is-style-story-card .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; }
+.is-style-story-card .wp-block-post-author-name a { position: relative; z-index: 1; }
+.is-style-story-card .wp-block-post-excerpt { margin: 0; }
+.is-style-story-card .wp-block-post-excerpt__more-text { display: none; }
+.is-style-story-card .wp-block-post-excerpt__excerpt {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.is-style-story-card > .wp-block-post-featured-image { margin: 0 !important; }
+.is-style-story-card > .wp-block-post-featured-image img {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	filter: grayscale(0.15) contrast(1.02);
+	transition: transform .35s ease, filter .35s ease;
+}
+.is-style-story-card:hover > .wp-block-post-featured-image img { transform: rotate(-2deg) scale(1.03); filter: none; }
+.is-style-story-card:not(:has(.wp-block-post-featured-image img)) { grid-template-columns: 5.5rem minmax(0, 1fr); }
+.is-style-story-card > .wp-block-post-featured-image:not(:has(img)) { display: none; }
+
+@media (max-width: 700px) {
+	.is-style-story-card { grid-template-columns: 3.5rem minmax(0, 1fr); }
+	.is-style-story-card > .wp-block-post-featured-image { grid-column: 2; grid-row: 1; width: 7rem; }
+	.is-style-story-card > .wp-block-group { grid-column: 2; }
+	.is-style-story-card > .novelette-number { grid-row: 1 / span 2; }
+}
+
+/* Text link with an arrow */
+.wp-block-read-more,
+.novelette-arrow a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	width: fit-content;
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--wp--preset--color--contrast);
+}
+.wp-block-read-more::after,
+.novelette-arrow a::after {
+	content: "→";
+	font-size: 1.2em;
+	letter-spacing: 0;
+	transition: transform .2s ease;
+}
+.wp-block-read-more:hover,
+.novelette-arrow a:hover { color: var(--wp--preset--color--accent); }
+.wp-block-read-more:hover::after,
+.novelette-arrow a:hover::after { transform: translateX(4px); }
+
+/* ---------- Featured story (hero) ---------- */
+.novelette-feature .wp-block-post-featured-image { margin: 0; }
+.novelette-feature .wp-block-post-featured-image img {
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border: 1px solid var(--wp--preset--color--contrast);
+	box-shadow: 14px 14px 0 var(--wp--preset--color--accent);
+}
+.novelette-feature .wp-block-post-title { font-size: var(--wp--preset--font-size--display); line-height: 0.95; letter-spacing: -0.035em; }
+.novelette-feature .wp-block-post-title a { text-decoration: none; }
+.novelette-feature .wp-block-post-title a:hover { color: var(--wp--preset--color--accent); }
+.novelette-feature .wp-block-post-excerpt { font-size: var(--wp--preset--font-size--medium); }
+
+/* ---------- Buttons ---------- */
+.wp-block-button.is-style-accent .wp-block-button__link {
+	background-color: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--white);
+}
+.wp-block-button.is-style-accent .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--contrast);
+}
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	padding: 0.95rem 1.6rem;
+}
+.wp-block-button.is-style-outline .wp-block-button__link:hover { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.wp-block-button__link { transition: background .2s ease, color .2s ease, border-color .2s ease; }
+
+/* ---------- Images ---------- */
+.is-style-framed img {
+	border: 1px solid var(--wp--preset--color--contrast);
+	box-shadow: 10px 10px 0 var(--wp--preset--color--accent);
+}
+.novelette-portrait img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- Lists ---------- */
+.is-style-ruled { list-style: none; padding-left: 0; counter-reset: ruled; }
+.is-style-ruled li {
+	counter-increment: ruled;
+	display: grid;
+	grid-template-columns: 2.5rem 1fr;
+	padding: 0.9rem 0;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+.is-style-ruled li::before {
+	content: counter(ruled, lower-roman) ".";
+	font-family: var(--wp--preset--font-family--serif);
+	font-style: italic;
+	color: var(--wp--preset--color--accent);
+}
+.is-style-ruled li:last-child { border-bottom: 1px solid var(--wp--preset--color--line); }
+
+/* ---------- Highlight ---------- */
+mark, mark.has-inline-color {
+	background: linear-gradient(transparent 62%, var(--wp--preset--color--accent-soft) 62%);
+	color: inherit;
+	padding: 0 0.05em;
+}
+
+/* ---------- Double rule ---------- */
+.novelette-double-rule { border-top: 3px double var(--wp--preset--color--contrast); }
+.novelette-double-rule-bottom { border-bottom: 3px double var(--wp--preset--color--contrast); }
+
+/* ---------- Reading a story ---------- */
+.novelette-story {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--story);
+	line-height: 1.75;
+	font-optical-sizing: auto;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+}
+.novelette-story > p { margin-block: 0; }
+.novelette-story > p + p { text-indent: 1.5em; }
+.novelette-story > :is(h2, h3, hr, figure, blockquote, ul, ol) + p,
+.novelette-story > p:first-child { text-indent: 0; }
+.novelette-story > :is(h2, h3, h4, hr, figure, blockquote, ul, ol, .wp-block-group) { margin-block: 2.2rem; }
+
+/* Opening: drop cap in vermilion and small caps for the first line */
+.novelette-story > p:first-of-type::first-letter,
+.is-style-dropcap-serif::first-letter {
+	float: left;
+	font-family: var(--wp--preset--font-family--serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 4.6em;
+	line-height: 0.78;
+	margin: 0.06em 0.1em 0 -0.04em;
+	color: var(--wp--preset--color--accent);
+}
+.novelette-story > p:first-of-type::first-line { font-variant: small-caps; letter-spacing: 0.04em; }
+
+/* Section break: an asterism */
+.novelette-story hr.wp-block-separator,
+.wp-block-separator.is-style-dots {
+	border: 0 !important;
+	text-align: center;
+	height: auto;
+	background: none !important;
+	overflow: visible;
+}
+.novelette-story hr.wp-block-separator::before,
+.wp-block-separator.is-style-dots::before {
+	content: "⁂";
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 1.6rem;
+	line-height: 1;
+	color: var(--wp--preset--color--accent);
+}
+
+/* Reading progress */
+.novelette-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 100;
+	pointer-events: none;
+}
+.novelette-progress span {
+	display: block;
+	height: 100%;
+	transform-origin: 0 50%;
+	transform: scaleX(var(--novelette-progress, 0));
+	background: var(--wp--preset--color--accent);
+}
+.admin-bar .novelette-progress { top: 32px; }
+@media (max-width: 782px) { .admin-bar .novelette-progress { top: 46px; } }
+
+/* ---------- Header ---------- */
+.novelette-masthead .wp-block-site-tagline { margin: 0; }
+.novelette-masthead .wp-block-navigation__container { gap: 0.5rem 2rem; }
+.novelette-announcement p { margin: 0; }
+
+/* ---------- Footer ---------- */
+.novelette-footer a { color: inherit; }
+.novelette-footer .wp-block-site-title a { color: var(--wp--preset--color--base); }
+.novelette-footer .wp-block-social-links .wp-social-link svg { fill: currentColor; }
+
+/* ---------- Authors ---------- */
+.novelette-author-card .wp-block-image { margin-bottom: 0.4rem; }
+.novelette-author-card .wp-block-image img { transition: transform .3s ease; }
+.novelette-author-card:hover .wp-block-image img { transform: rotate(-4deg); }
+
+/* Numbered steps */
+.novelette-step-number {
+	font-family: var(--wp--preset--font-family--serif);
+	font-style: italic;
+	font-size: 3rem;
+	line-height: 1;
+	color: var(--wp--preset--color--accent);
+}
+
+/* Inverted band */
+.novelette-inverted :where(h1, h2, h3, h4, p, a) { color: var(--wp--preset--color--base); }
+.novelette-inverted em { color: var(--wp--preset--color--accent); font-style: italic; }
+
+/* ---------- Forms ---------- */
+.wp-block-search__input {
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	padding: 0.7rem 0.2rem;
+	background: transparent;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--medium);
+	color: var(--wp--preset--color--contrast);
+}
+.wp-block-search__button { margin-left: 0.75rem; }
+.wp-block-comments input:not([type="submit"]):not([type="checkbox"]),
+.wp-block-comments textarea {
+	border: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	padding: 0.7rem 0.9rem;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+}
+.wp-block-post-comments-form input[type="submit"] {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	padding: 0.95rem 1.6rem;
+	border: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	cursor: pointer;
+}
+
+:where(a, button, input, textarea, summary):focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; }
+	.is-style-story-card:hover > .wp-block-post-featured-image img,
+	.novelette-author-card:hover .wp-block-image img { transform: none; }
+}

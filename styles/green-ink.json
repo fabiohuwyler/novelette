@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Green ink",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Paper", "color": "#F2EFE4" },
+				{ "slug": "surface", "name": "Paper shade", "color": "#E6E2D2" },
+				{ "slug": "contrast", "name": "Ink", "color": "#16302A" },
+				{ "slug": "muted", "name": "Faded ink", "color": "#5E6B64" },
+				{ "slug": "line", "name": "Rule", "color": "#C9C6B2" },
+				{ "slug": "accent", "name": "Vermilion", "color": "#B5562B" },
+				{ "slug": "accent-soft", "name": "Vermilion tint", "color": "#EBD3C2" },
+				{ "slug": "ochre", "name": "Ochre", "color": "#DCCFA6" },
+				{ "slug": "white", "name": "White", "color": "#FCFBF5" }
+			]
+		}
+	}
+}

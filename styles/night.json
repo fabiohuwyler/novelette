@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Night edition",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Paper", "color": "#15141F" },
+				{ "slug": "surface", "name": "Paper shade", "color": "#1E1C2B" },
+				{ "slug": "contrast", "name": "Ink", "color": "#EFE8DA" },
+				{ "slug": "muted", "name": "Faded ink", "color": "#A09AA6" },
+				{ "slug": "line", "name": "Rule", "color": "#3A374D" },
+				{ "slug": "accent", "name": "Vermilion", "color": "#F0703F" },
+				{ "slug": "accent-soft", "name": "Vermilion tint", "color": "#4A2A22" },
+				{ "slug": "ochre", "name": "Ochre", "color": "#4A4230" },
+				{ "slug": "white", "name": "White", "color": "#1E1C2B" }
+			]
+		}
+	},
+	"styles": {
+		"css": "body{background-image:none}.novelette-footer{border-top:3px double var(--wp--preset--color--line)}"
+	}
+}
